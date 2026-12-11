@@ -1,0 +1,267 @@
+
+<mvc:View
+    controllerName="procureflow.ui.controller.App"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+
+    <App>
+        <Page title="ProcureFlow">
+            <content>
+                <VBox class="sapUiMediumMargin" width="100%">
+
+                    <!-- SUPPLIER MANAGEMENT -->
+
+                    <Title text="Supplier Management" level="H1"/>
+
+                    <Text
+                        text="Manage your registered suppliers."
+                        class="sapUiSmallMarginBottom"/>
+
+                    <Toolbar>
+                        <Title text="Registered Suppliers"/>
+                        <ToolbarSpacer/>
+                        <Button
+                            text="Refresh"
+                            icon="sap-icon://refresh"
+                            press=".onRefresh"/>
+                        <Button
+                            text="Add Supplier"
+                            icon="sap-icon://add"
+                            type="Emphasized"
+                            press=".onAddSupplier"/>
+                    </Toolbar>
+
+                    <Table
+                        id="supplierTable"
+                        items="{/Suppliers}"
+                        growing="true"
+                        noDataText="No suppliers available">
+
+                        <columns>
+                            <Column><Text text="Supplier Name"/></Column>
+                            <Column><Text text="Email"/></Column>
+                            <Column><Text text="Phone"/></Column>
+                            <Column><Text text="Address"/></Column>
+                            <Column><Text text="Status"/></Column>
+                            <Column><Text text="Actions"/></Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{supplierName}"/>
+                                    <Text text="{email}"/>
+                                    <Text text="{phone}"/>
+                                    <Text text="{address}"/>
+                                    <ObjectStatus text="{status}" state="Success"/>
+                                    <HBox>
+                                        <Button
+                                            icon="sap-icon://edit"
+                                            type="Transparent"
+                                            tooltip="Edit"
+                                            press=".onEditSupplier"/>
+                                        <Button
+                                            icon="sap-icon://delete"
+                                            type="Transparent"
+                                            tooltip="Delete"
+                                            press=".onDeleteSupplier"/>
+                                    </HBox>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+
+
+                    <!-- PURCHASE REQUISITIONS -->
+
+                    <Title
+                        text="Purchase Requisition Management"
+                        level="H1"
+                        class="sapUiMediumMarginTop"/>
+
+                    <Text
+                        text="Create, track and approve purchase requests."
+                        class="sapUiSmallMarginBottom"/>
+
+                    <Toolbar>
+                        <Title text="Purchase Requisitions"/>
+                        <ToolbarSpacer/>
+                        <Button
+                            text="Refresh"
+                            icon="sap-icon://refresh"
+                            press=".onRefreshRequisitions"/>
+                        <Button
+                            text="Create Requisition"
+                            icon="sap-icon://add"
+                            type="Emphasized"
+                            press=".onCreateRequisition"/>
+                    </Toolbar>
+
+                    <Table
+                        id="requisitionTable"
+                        items="{/PurchaseRequisitions}"
+                        growing="true"
+                        noDataText="No purchase requisitions available">
+
+                        <columns>
+                            <Column><Text text="Requester"/></Column>
+                            <Column><Text text="Department"/></Column>
+                            <Column><Text text="Description"/></Column>
+                            <Column><Text text="Quantity"/></Column>
+                            <Column><Text text="Estimated Price"/></Column>
+                            <Column><Text text="Status"/></Column>
+                            <Column><Text text="Manager Actions"/></Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{requester}"/>
+                                    <Text text="{department}"/>
+                                    <Text text="{description}"/>
+                                    <Text text="{quantity}"/>
+                                    <Text text="{estimatedPrice}"/>
+
+                                    <ObjectStatus
+                                        text="{status}"
+                                        state="{= ${status} === 'APPROVED' || ${status} === 'ORDERED' ? 'Success' : ${status} === 'REJECTED' ? 'Error' : 'Warning'}"/>
+
+                                    <VBox>
+                                        <Button
+                                            text="Approve"
+                                            icon="sap-icon://accept"
+                                            type="Accept"
+                                            visible="{= ${status} === 'PENDING' }"
+                                            press=".onApproveRequisition"/>
+
+                                        <Button
+                                            text="Reject"
+                                            icon="sap-icon://decline"
+                                            type="Reject"
+                                            visible="{= ${status} === 'PENDING' }"
+                                            press=".onRejectRequisition"/>
+
+                                        <Button
+                                            text="Generate PO"
+                                            icon="sap-icon://document"
+                                            type="Emphasized"
+                                            visible="{= ${status} === 'APPROVED' }"
+                                            press=".onGeneratePurchaseOrder"/>
+                                    </VBox>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+
+
+                    <!-- PURCHASE ORDERS -->
+
+                    <Title
+                        text="Purchase Order Management"
+                        level="H1"
+                        class="sapUiMediumMarginTop"/>
+
+                    <Text
+                        text="View purchase orders generated from approved requisitions."
+                        class="sapUiSmallMarginBottom"/>
+
+                    <Toolbar>
+                        <Title text="Generated Purchase Orders"/>
+                        <ToolbarSpacer/>
+                        <Button
+                            text="Refresh"
+                            icon="sap-icon://refresh"
+                            press=".onRefreshPurchaseOrders"/>
+                    </Toolbar>
+
+                    <Table
+                        id="purchaseOrderTable"
+                        items="{/PurchaseOrders}"
+                        growing="true"
+                        noDataText="No purchase orders generated yet">
+
+                        <columns>
+                            <Column><Text text="PO Number"/></Column>
+                            <Column><Text text="Order Date"/></Column>
+                            <Column><Text text="Supplier"/></Column>
+                            <Column><Text text="Quantity"/></Column>
+                            <Column><Text text="Total Amount"/></Column>
+                            <Column><Text text="Status"/></Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{orderNumber}"/>
+                                    <Text text="{orderDate}"/>
+                                    <Text text="{supplier/supplierName}"/>
+                                    <Text text="{quantity}"/>
+                                    <Text text="{totalAmount}"/>
+                                    <ObjectStatus
+                                        text="{status}"
+                                        state="{= ${status} === 'RECEIVED' ? 'Success' : ${status} === 'PARTIALLY_RECEIVED' ? 'Warning' : 'Information'}"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+
+
+                    <!-- GOODS RECEIPT MANAGEMENT -->
+
+                    <Title
+                        text="Goods Receipt Management"
+                        level="H1"
+                        class="sapUiMediumMarginTop"/>
+
+                    <Text
+                        text="Record and track materials received against purchase orders."
+                        class="sapUiSmallMarginBottom"/>
+
+                    <Toolbar>
+                        <Title text="Goods Receipts"/>
+                        <ToolbarSpacer/>
+
+                        <Button
+                            text="Refresh"
+                            icon="sap-icon://refresh"
+                            press=".onRefreshGoodsReceipts"/>
+
+                        <Button
+                            text="Record Goods Receipt"
+                            icon="sap-icon://add"
+                            type="Emphasized"
+                            press=".onCreateGoodsReceipt"/>
+                    </Toolbar>
+
+                    <Table
+                        id="goodsReceiptTable"
+                        items="{/GoodsReceipts}"
+                        growing="true"
+                        noDataText="No goods receipts recorded yet">
+
+                        <columns>
+                            <Column><Text text="Receipt Date"/></Column>
+                            <Column><Text text="Purchase Order"/></Column>
+                            <Column><Text text="Received Quantity"/></Column>
+                            <Column><Text text="Status"/></Column>
+                        </columns>
+
+                        <items>
+                            <ColumnListItem>
+                                <cells>
+                                    <Text text="{receiptDate}"/>
+                                    <Text text="{purchaseOrder/orderNumber}"/>
+                                    <Text text="{receivedQuantity}"/>
+                                    <ObjectStatus
+                                        text="{status}"
+                                        state="{= ${status} === 'RECEIVED' ? 'Success' : 'Warning'}"/>
+                                </cells>
+                            </ColumnListItem>
+                        </items>
+                    </Table>
+
+                </VBox>
+            </content>
+        </Page>
+    </App>
+</mvc:View>

@@ -1,0 +1,48 @@
+
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "procureflow.ui",
+    "type": "application",
+    "title": "ProcureFlow",
+    "description": "SAP Procurement Management System",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "dataSources": {
+      "procurementService": {
+        "uri": "/odata/v4/procurement/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui5": {
+    "rootView": {
+      "viewName": "procureflow.ui.view.App",
+      "type": "XML",
+      "id": "app",
+      "async": true
+    },
+    "dependencies": {
+      "minUI5Version": "1.120.0",
+      "libs": {
+        "sap.m": {},
+        "sap.tnt": {},
+        "sap.f": {}
+      }
+    },
+    "models": {
+      "": {
+        "dataSource": "procurementService",
+        "settings": {
+          "synchronizationMode": "None",
+          "operationMode": "Server",
+          "autoExpandSelect": true
+        }
+      }
+    }
+  }
+}

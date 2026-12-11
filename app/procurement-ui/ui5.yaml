@@ -1,0 +1,34 @@
+
+{
+  "name": "procureflow",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@sap/cds": "^10"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^3",
+    "cds-plugin-ui5": "^0.10.0"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "db": {
+        "kind": "sqlite",
+        "credentials": {
+          "url": "db/procureflow.sqlite"
+        }
+      }
+    },
+    "cds-plugin-ui5": {
+      "modules": {
+        "procurement-ui": {
+          "configFile": "ui5.yaml"
+        }
+      }
+    }
+  }
+}
